@@ -1,34 +1,51 @@
 # CodeAlpha_EDA_Iris
 
-CodeAlpha Data Science internship, Task 1. Exploratory data analysis on the Iris dataset.
+Exploratory Data Analysis on the Iris dataset. CodeAlpha Data Science internship.
 
 ## Files
 
 ```
 CodeAlpha_EDA_Iris/
-├── Untitled2.ipynb - Colab.html   # the Colab notebook, exported as HTML
-├── iris.csv                       # dataset, 150 rows, 5 columns
+├── EDA_Iris.ipynb          # analysis notebook
+├── Iris.csv                # dataset, 150 rows, 5 columns
+├── Project_Report.docx     # written report
 ├── README.md
-└── screenshots/
-    ├── pairplot.png
-    ├── heatmap.png
-    ├── histogram.png
-    └── species_count.png
+├── screenshots/
+│   ├── countplot.png
+│   ├── pairplot.png
+│   ├── heatmap.png
+│   ├── boxplot.png
+│   └── histogram.png
+└── archive/
+    └── Untitled2.ipynb - Colab.html
 ```
-
-The html file is the notebook export, unchanged. Open it in a browser and the code plus outputs are all there.
 
 ## About the data
 
-iris.csv has 150 rows and 5 columns: sepal_length, sepal_width, petal_length, petal_width and species. 50 rows each for setosa, versicolor and virginica. No missing values, no duplicates.
+150 rows, 5 columns: sepal_length, sepal_width, petal_length, petal_width and species. 50 rows each for setosa, versicolor and virginica. No missing values, no duplicates.
 
-## What the plots show
+## What the analysis covers
 
-- histogram.png: petal length and petal width are the features that split the species. Setosa sits on its own at the low end.
-- pairplot.png: petal length vs petal width separates setosa cleanly from the other two.
-- heatmap.png: petal length and petal width correlate at 0.96. Sepal width is the weak one, -0.43 against petal length.
-- species_count.png: 50 samples per species, so the classes are balanced.
+- shape, data types, missing values and summary statistics
+- species count plot, the classes are balanced
+- histograms of the four measurements
+- pair plot, setosa separates cleanly
+- correlation heatmap, petal length and petal width sit at 0.96
+- box plots, a few outliers in sepal width
+
+## Key findings
+
+Petal length and petal width are the features that separate the species. Iris-setosa is clearly distinguishable, versicolor and virginica overlap slightly, and sepal width is the weakest feature at -0.43 against petal length.
+
+## Run it
+
+```bash
+pip install pandas numpy matplotlib seaborn
+jupyter notebook EDA_Iris.ipynb
+```
+
+The notebook writes each figure to `screenshots/`. It reads `Iris.csv` from the same folder, so keep the two together.
 
 ## Note
 
-The notebook reads `iris.csv` from the same folder, so keep both together if you re run it in Colab.
+`archive/Untitled2.ipynb - Colab.html` is the original Colab export of the first pass at this analysis, kept unchanged.
